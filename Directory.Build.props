@@ -1,0 +1,17 @@
+﻿<Project>
+	<PropertyGroup>
+		<Nullable>enable</Nullable>
+		<ImplicitUsing>enable</ImplicitUsing>
+
+		<!-- XML コメントを .xml ファイルとして出力する
+			 DocFX はこのファイルを読み込んでドキュメントを作る -->
+		<GenerateDocumentationFile>true</GenerateDocumentationFile>
+
+		<!--
+			CS1591: 公開メンバーにXML コメントがない
+			nullable: null 許容に関する警告すべて
+			どちらも警告ではなくエラーにして、書き忘れたらビルドが通らないようにする
+		-->
+		<WarningsAsErrors>$(WarningsAsErrors);CS1591;nullable</WarningsAsErrors>
+	</PropertyGroup>
+</Project>

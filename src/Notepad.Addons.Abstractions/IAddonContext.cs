@@ -5,7 +5,7 @@ namespace Notepad.Addons.Abstractions;
 /// </summary>
 /// <remarks>
 /// <para>
-/// インスタンスは本体が作成し、<c>IAddon.Initialize</c> の引数としてアドオンに渡す。
+/// インスタンスは本体が作成し、<see cref="IAddon.Initialize"/> の引数としてアドオンに渡す。
 /// アドオンは受け取ったインスタンスを保持して、初期化後も使い続けることができる。
 /// </para>
 /// <para>

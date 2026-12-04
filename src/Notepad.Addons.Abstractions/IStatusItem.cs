@@ -5,8 +5,8 @@ namespace Notepad.Addons.Abstractions;
 /// </summary>
 /// <remarks>
 /// <para>
-/// インスタンスは本体が作成してアドオンに渡す。
-/// アドオンは表示したい文字列を <see cref="Text"/> に設定するだけで、画面への反映は本体が行う。
+/// インスタンスは本体が作成し、<see cref="IAddonContext.AddStatusItem"/> の戻り値としてアドオンに渡します。
+/// アドオンは表示したい文字列を <see cref="Text"/> に設定するだけで、画面への反映は本体が行います。
 /// </para>
 /// <para>
 /// メンバーには UI スレッドからアクセスする。

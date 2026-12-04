@@ -1,4 +1,4 @@
-﻿<Project>
+<Project>
 	<PropertyGroup>
 		<Nullable>enable</Nullable>
 		<ImplicitUsing>enable</ImplicitUsing>
@@ -6,6 +6,9 @@
 		<!-- XML コメントを .xml ファイルとして出力する
 			 DocFX はこのファイルを読み込んでドキュメントを作る -->
 		<GenerateDocumentationFile>true</GenerateDocumentationFile>
+
+    <!-- .editorconfig のスタイルのルールを、エディタだけでなくビルド時にもチェックする -->
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
 
 		<!--
 			CS1591: 公開メンバーにXML コメントがない

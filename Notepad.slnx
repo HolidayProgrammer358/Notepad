@@ -1,4 +1,8 @@
 <Solution>
+  <Folder Name="/Solution Items/">
+    <File Path=".editorconfig" />
+    <File Path=".gitattributes" />
+  </Folder>
   <Folder Name="/src/">
     <Project Path="src/Notepad.Addons.Abstractions/Notepad.Addons.Abstractions.csproj" />
     <Project Path="src/Notepad.Core/Notepad.Core.csproj" />

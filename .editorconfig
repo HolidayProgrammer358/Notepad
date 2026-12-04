@@ -1,0 +1,163 @@
+# ===================================================================
+# Notepad コーディングルール（機械でチェックできる部分）
+# 人が読むための説明は docs/coding-rules.md を参照
+#
+# 重要度の意味
+#   warning    ：ビルド時に警告として表示される
+#   suggestion ：エディタ上で控えめに表示される（ビルドには出ない）
+# ===================================================================
+
+# このファイルより上のフォルダにある .editrconfig を読み込まない
+root = true
+
+# -------------------------------------------------------------------
+# すべてのファイル共通
+# -------------------------------------------------------------------
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+trim_trailing_whitespace = true
+indent_style = space
+indent_size = 4
+
+# XML 系・JSON は入れ子が深くなりやすいので、慣習通りインデント2
+[*.{xml,csproj,props,targets,slnx,axmal,json}]
+indent_size = 2
+
+# Markdown では行末の半角スペース2つが「改行」の意味を持つため削除しない
+[*.md]
+trim_trailing_whitespace = false
+
+# -------------------------------------------------------------------
+# C#
+# -------------------------------------------------------------------
+[*.cs]
+
+# --- using ---
+# System 系を先頭に並べる
+dotnet_sort_system_directives_first = true
+dotnet_separate_import_directive_groups = false
+# using は namespace の外（ファイルの先頭）に書く
+csharp_using_directive_placement = outside_namespace:warning
+# 使っていない using を警告する（IDE0005）
+dotnet_diagnostic.IDE0005.severity = warning
+
+# --- namespace ---
+# ファイルスコープ（namespace Notepad.Core;）で書く
+csharp_style_namespace_declarations = file_scoped:warning
+
+# --- 波括弧 ---
+# if などが 1 行でも { } を省略しない
+csharp_prefer_braces = true:warning
+# { は常に次の行に置く
+csharp_new_line_before_open_brace = all
+csharp_new_line_before_else = true
+csharp_new_line_before_catch = true
+csharp_new_line_before_finally = true
+
+# --- var ---
+# int や string などの基本の型には var を使わない（for の i も int で書く）
+csharp_style_var_for_built_in_types = false:warning
+# 右辺に型名が見えるときは var を使う
+csharp_style_var_when_type_is_apparent = true:warning
+# それ以外（右辺から型がわからない、foreach など）は型を明示する
+csharp_style_var_elsewhere = false:warning
+
+# ---new() ---
+# フィルドなどの左辺に型が書いてあるときは new() で型名を省略する
+csharp_style_implicit_object_creation_when_type_is_apparent = true:suggestion
+
+# --- this. ---
+# this. はつけない（フィールドは _ で始まるので区別できる）
+dotnet_style_qualification_for_field = false:warning
+dotnet_style_qualification_for_property = false:warning
+dotnet_style_qualification_for_method = false:warning
+dotnet_style_qualification_for_event = false:warning
+
+# --- 型名 ---
+# Int32 ではなく int、String ではなく string と書く
+dotnet_style_predefined_type_for_locals_parameters_members = true:warning
+dotnet_style_predefined_type_for_member_access = true:warning
+
+# --- アクセス修飾子 ---
+# private なども省略せずに書く
+dotnet_style_require_accessibility_modifiers = always:warning
+
+# ===================================================================
+# 名前付けルール
+#
+# 書き方は 3 つの部品の組み合わせ
+#   symbols：どの種類の名前が対象か
+#   style  ：どういう形にするか
+#   rule   ：symbols と style を結び付け、重要度を決める
+#
+# 複数のルールに当てはまる場合は、より条件が細かいルール
+# （修飾子やアクセスレベルを指定しているもの）が優先される
+# ===================================================================
+
+# --- style の定義 ---
+dotnet_naming_style.pascal_case.capitalization = pascal_case
+
+dotnet_naming_style.camel_case.capitalization = camel_case
+
+dotnet_naming_style.prefix_i.capitalization = pascal_case
+dotnet_naming_style.prefix_i.required_prefix = I
+
+dotnet_naming_style.prefix_underscore.capitalization = camel_case
+dotnet_naming_style.prefix_underscore.required_prefix = _
+
+dotnet_naming_style.suffix_async.capitalization = pascal_case
+dotnet_naming_style.suffix_async.required_suffix = Async
+
+# --- インターフェース：I で始める ---
+dotnet_naming_symbols.interfaces.applicable_kinds = interface
+dotnet_naming_symbols.interfaces.applicable_accessibilities = *
+dotnet_naming_rule.interfaces_prefix_i.symbols = interfaces
+dotnet_naming_rule.interfaces_prefix_i.style = prefix_i
+dotnet_naming_rule.interfaces_prefix_i.severity = warning
+
+# --- 型：PascalCase ---
+dotnet_naming_symbols.types.applicable_kinds = class, struct, enum, delegate
+dotnet_naming_symbols.types.applicable_accessibilities = *
+dotnet_naming_rule.types_pascal.symbols = types
+dotnet_naming_rule.types_pascal.style = pascal_case
+dotnet_naming_rule.types_pascal.severity = warning
+
+# --- 非同期メソッド：末尾に Async ---
+dotnet_naming_symbols.async_methods.applicable_kinds = method
+dotnet_naming_symbols.async_methods.applicable_accessibilities = *
+dotnet_naming_symbols.async_methods.required_modifiers = async
+dotnet_naming_rule.async_methods_suffix.symbols = async_methods
+dotnet_naming_rule.async_methods_suffix.style = suffix_async
+dotnet_naming_rule.async_methods_suffix.severity = warning
+
+# --- メソッド・プロパティ・イベント：PascalCase ---
+dotnet_naming_symbols.members.applicable_kinds = method, property, event
+dotnet_naming_symbols.members.applicable_accessibilities = *
+dotnet_naming_rule.members_pascal.symbols = members
+dotnet_naming_rule.members_pascal.style = pascal_case
+dotnet_naming_rule.members_pascal.severity = warning
+
+# --- 定数：PascalCase（private でも _ は付けない） ---
+# 列挙体の項目は「const のフィールド」として扱われるので、このルールで判定される
+dotnet_naming_symbols.constants.applicable_kinds = field, local
+dotnet_naming_symbols.constants.applicable_accessibilities = *
+dotnet_naming_symbols.constants.required_modifiers = const
+dotnet_naming_rule.constants_pascal.symbols = constants
+dotnet_naming_rule.constants_pascal.style = pascal_case
+dotnet_naming_rule.constants_pascal.severity = warning
+
+# --- private フィールド：_camelCase ---
+dotnet_naming_symbols.private_fields.applicable_kinds = field
+dotnet_naming_symbols.private_fields.applicable_accessibilities = private
+dotnet_naming_rule.private_fields_underscore.symbols = private_fields
+dotnet_naming_rule.private_fields_underscore.style = prefix_underscore
+dotnet_naming_rule.private_fields_underscore.severity = warning
+
+# --- 引数・ローカル変数：camelCase ---
+dotnet_naming_symbols.parameters_locals.applicable_kinds = parameter, local
+dotnet_naming_symbols.parameters_locals.applicable_accessibilities = *
+dotnet_naming_rule.parameters_locals_camel.symbols = parameters_locals
+dotnet_naming_rule.parameters_locals_camel.style = camel_case
+dotnet_naming_rule.parameters_locals_camel.severity = warning

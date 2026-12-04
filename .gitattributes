@@ -1,0 +1,7 @@
+# テキストファイルは、Git に保存するときも取り出すときも LF にそろえる
+# PC ごとの Git の設定（core.autocrlf）より、この設定が優先される
+* text=auto eol=lf
+
+# Windows のバッチファイルは CRLF でないと正しく動かないことがあるため例外にする
+*.bat text eol=crlf
+*.cmd text eol=crlf

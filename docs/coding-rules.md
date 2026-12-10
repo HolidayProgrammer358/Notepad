@@ -141,6 +141,11 @@ string snapshot = _editor.Text;
 // カウントを1増やす
 count++;
 ```
+## スレッド
+
+- 画面に表示される状態（EditorState など）は、UI スレッドからだけ変更する。
+- 重い処理は `await Task.Run(...)` で別スレッドに出し、結果を受け取ってから UI スレッドで状態を変更する。
+- 状態のクラスは、スレッドセーフにしない（lock は使わない）。
 
 ## アドオンとの約束事（Notepad.Addons.Abstractions）
 

@@ -8,8 +8,8 @@ namespace Notepad.Core.Mvvm;
 /// </summary>
 /// <remarks>
 /// 画面はデータバインドで、このクラスを継承したオブジェクトのプロパティを表示する。
-/// プロパティの値を <see cref="SetProperty{T}(ref T, T, string?)"/> で更新すると、
-/// <see cref="PropertyChanged"/> イベントが発生し、画面が自動で更新される。
+/// プロパティの値を <see cref="SetProperty{T}(ref T, T, string?)" /> で更新すると、
+/// <see cref="PropertyChanged" /> イベントが発生し、画面が自動で更新される。
 /// </remarks>
 public abstract class ObservableObject : INotifyPropertyChanged
 {
@@ -18,7 +18,7 @@ public abstract class ObservableObject : INotifyPropertyChanged
     /// </summary>
     /// <remarks>
     /// 画面のデータバインドは、このイベントを受け取って表示を更新します。
-    /// イベント引数の <see cref="PropertyChangedEventArgs.PropertyName"/> に、変わったプロパティの名前が入ります。
+    /// イベント引数の <see cref="PropertyChangedEventArgs.PropertyName" /> に、変わったプロパティの名前が入る。
     /// </remarks>
     public event PropertyChangedEventHandler? PropertyChanged;
 
@@ -33,8 +33,8 @@ public abstract class ObservableObject : INotifyPropertyChanged
     /// 省略すると、呼び出し元のプロパティの名前がコンパイラによって自動で渡される。
     /// </param>
     /// <returns>
-    /// 値が変わった場合は <see langword="true"/>。
-    /// 新しい値が今の値と同じだったため、何もしなかった場合は <see langword="false"/>。
+    /// 値が変わった場合は <see langword="true" />。
+    /// 新しい値が今の値と同じだったため、何もしなかった場合は <see langword="false" />。
     /// </returns>
     protected bool SetProperty<T>(ref T field, T value, [CallerMemberName] string? propertyName = null)
     {
@@ -49,15 +49,15 @@ public abstract class ObservableObject : INotifyPropertyChanged
     }
 
     /// <summary>
-    /// <see cref="PropertyChanged"/> イベントを発生させる。
+    /// <see cref="PropertyChanged" /> イベントを発生させる。
     /// </summary>
     /// <param name="propertyName">
     /// 変更されたプロパティの名前。
     /// 省略すると、呼び出し元のプロパティの名前がコンパイラによって自動で渡される。
     /// </param>
     /// <remarks>
-    /// ほかのプロパティから計算される値など、<see cref="SetProperty{T}(ref T, T, string?)"/> を通らずに
-    /// 値が変わるプロパティの変更を知らせるときに使う。。
+    /// ほかのプロパティから計算される値など、<see cref="SetProperty{T}(ref T, T, string?)" /> を通らずに
+    /// 値が変わるプロパティの変更を知らせるときに使う。
     /// </remarks>
     protected void OnPropertyChanged([CallerMemberName] string? propertyName = null)
     {

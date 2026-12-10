@@ -5,6 +5,7 @@
   </Folder>
   <Folder Name="/src/">
     <Project Path="src/Notepad.Addons.Abstractions/Notepad.Addons.Abstractions.csproj" />
+    <Project Path="src/Notepad.App/Notepad.App.csproj" Id="7195aa21-fbd7-4c88-b444-d34d338ad491" />
     <Project Path="src/Notepad.Core/Notepad.Core.csproj" />
   </Folder>
   <Folder Name="/tests/">

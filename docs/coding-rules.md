@@ -104,6 +104,8 @@ private readonly List<string> _notes = new();
 
 ## コメント
 
+- 文体は「である調」で統一する（例：「〜を取得する。」「〜の場合。」）。
+
 ### XML コメント
 
 - **すべてのメンバーに付ける**（public だけでなく private も）。

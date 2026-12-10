@@ -27,8 +27,11 @@ public sealed class EditorState : ObservableObject, IEditorState
     private string _text = string.Empty;
 
     /// <summary>
-    /// <see cref="Text" /> が変更されたときに発生するイベントハンドラ
+    /// <see cref="Text" /> が変更されたときに発生するイベント
     /// </summary>
+    /// <remarks>
+    /// 今と同じ値を <see cref="Text" /> に設定した場合は発生しない。
+    /// </remarks>
     public event EventHandler? TextChanged;
 
     /// <summary>

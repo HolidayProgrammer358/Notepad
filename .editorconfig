@@ -22,7 +22,7 @@ indent_style = space
 indent_size = 4
 
 # XML 系・JSON は入れ子が深くなりやすいので、慣習通りインデント2
-[*.{xml,csproj,props,targets,slnx,axmal,json}]
+[*.{xml,csproj,props,targets,slnx,xmal,json}]
 indent_size = 2
 
 # Markdown では行末の半角スペース2つが「改行」の意味を持つため削除しない

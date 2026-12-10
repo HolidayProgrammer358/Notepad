@@ -166,3 +166,10 @@ dotnet_naming_rule.parameters_locals_camel.severity = warning
 # タグの中を字下げしない。Full Cleanup で <summary> の中に空白が入るのを防ぐため
 resharper_xmldoc_indent_text = zero_indent
 resharper_xmldoc_indent_child_elements = zero_indent
+
+# -------------------------------------------------------------------
+# テスト
+# -------------------------------------------------------------------
+# テストのメソッド名は「対象_条件_結果」の日本語にするため、名前付けルールの警告を出さない
+[tests/**.cs]
+dotnet_diagnostic.IDE1006.severity = none

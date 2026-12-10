@@ -6,4 +6,8 @@
     <UseWPF>true</UseWPF>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\Notepad.Core\Notepad.Core.csproj" />
+  </ItemGroup>
+
 </Project>

@@ -161,3 +161,8 @@ dotnet_naming_symbols.parameters_locals.applicable_accessibilities = *
 dotnet_naming_rule.parameters_locals_camel.symbols = parameters_locals
 dotnet_naming_rule.parameters_locals_camel.style = camel_case
 dotnet_naming_rule.parameters_locals_camel.severity = warning
+
+# --- ReSharper：XML コメントの書式 ---
+# タグの中を字下げしない。Full Cleanup で <summary> の中に空白が入るのを防ぐため
+resharper_xmldoc_indent_text = zero_indent
+resharper_xmldoc_indent_child_elements = zero_indent

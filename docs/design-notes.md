@@ -40,7 +40,7 @@ Notepad.slnx
 ├─ src/
 │  ├─ Notepad.Addons.Abstractions/   アドオンとの約束事（インターフェースだけ）
 │  ├─ Notepad.Core/                  状態とロジック（UI を一切知らない）
-│  └─ Notepad.App/                   WPF の画面・起動処理（未作成）
+│  └─ Notepad.App/                   WPF の画面・起動処理
 ├─ addons/
 │  └─ Notepad.Addons.WordCount/      サンプルのアドオン（未作成）
 ├─ tests/
@@ -87,6 +87,9 @@ Tests → Core
 - `ObservableObject`（`Notepad.Core.Mvvm`）：`INotifyPropertyChanged` を実装した自作の基底クラス。`SetProperty` で値を更新すると、変わったときだけ変更を通知する。
 - `EditorState`（`Notepad.Core`）：`IEditorState` の実装。本文が変わると、画面向けの `PropertyChanged` とアドオン向けの `TextChanged` の両方を発生させる。アドオンに `PropertyChanged` を使わせないのは、プロパティ名の判定をさせずに済むようにするため。
 - 状態のクラスはスレッドセーフにしない。UI スレッドからだけ変更し、重い処理は `await Task.Run(...)` で別スレッドに出してから、UI スレッドで状態を変更する。
+- `MainWindow`（`Notepad.App`）：`EditorState` を `DataContext` に設定し、本文の入力欄とステータスバーをデータバインドでつなぐ。部品どうしは直接つながず、`EditorState` を通してつながる。
+  - `EditorState` は今は `MainWindow` の中で作っている。アドオンにも渡す必要が出たら（ステップ6）、作る場所を `App` に移す。
+  - ステータスバーの文字数（`Text.Length`）は仮の表示。ステップ6で文字数カウントのアドオンに置き換える。
 
 ## データの保存（予定）
 
@@ -114,7 +117,7 @@ Tests → Core
 - [x] ステップ1.5：コーディングルール（`.editorconfig`、`coding-rules.md`、`.gitattributes`）
 - [x] ステップ2：アドオンとの約束事（`IEditorState`、`IStatusItem`、`IAddonContext`、`IAddon`）
 - [x] ステップ3：Core（`ObservableObject`、`EditorState`、テストのプロジェクトと `EditorState` のテスト）
-- [ ] ステップ4：App（WPF の画面を作り、`EditorState` とデータバインドでつなぐ。初めてブランチを使う）
+- [x] ステップ4：App（WPF の画面を作り、`EditorState` とデータバインドでつなぐ。初めてブランチを使う）
 - [ ] ステップ5：ファイルの保存・読み込み
 - [ ] ステップ6：サンプルアドオン（文字数カウント）
 - [ ] ステップ7：DocFX でドキュメントを生成
@@ -126,3 +129,5 @@ Tests → Core
 - ログの出力先と形式
 - 設定ファイルの置き場所
 - DocFX の構成（API ドキュメントと docs フォルダの記事の載せ方）
+- 改行コードの扱い（WPF の `TextBox` は改行を CRLF で入れる。保存するときに LF にそろえる方法）（ステップ5）
+- 「文字数」の数え方（`string.Length` は UTF-16 の単位で数えるため、改行は2、絵文字は2になる）（ステップ6）
